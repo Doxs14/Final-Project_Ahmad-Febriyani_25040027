@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV & Portofolio - Ahmad Febriyani</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+            background-color: #110d24;
+            background-image: radial-gradient(circle at top, #23184a 0%, #110d24 60%);
+            color: #f8fafc;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+
+        .page-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* ====== KARTU PROFIL ATAS ====== */
+        .profile-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #4c2d8f;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cover-banner {
+            width: 100%;
+            height: 290px;
+            position: relative;
+            background-color: #2d1b5a;
+            overflow: hidden;
+        }
+
+        .cover-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .cover-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 55%, rgba(76, 45, 143, 0.55) 100%);
+            pointer-events: none;
+        }
+
+        .profile-info {
+            position: relative;
+            background: linear-gradient(180deg, #4c2d8f 0%, #37206c 100%);
+            text-align: center;
+            padding: 0 24px 36px;
+        }
+
+        .avatar-wrapper {
+            width: 155px;
+            height: 155px;
+            margin: -78px auto 16px;
+            position: relative;
+            z-index: 2;
+            border-radius: 50%;
+            padding: 4px;
+            background-color: #0f0a1e;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            background-color: #2d1b5a;
+        }
+
+        .profile-info h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 0.98rem;
+            color: #e2d9f3;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .bio-meta {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .bio-pill {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #f5f3ff;
+            background-color: rgba(15, 10, 30, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .quick-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .quick-nav a {
+            text-decoration: none;
+            color: #f1ecff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: all 0.2s ease;
+        }
+
+        .quick-nav a:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .quick-nav .nav-cta {
+            background-color: #ffffff;
+            color: #2e1a5e;
+            border-color: #ffffff;
+        }
+
+        .quick-nav .nav-cta:hover {
+            background-color: #ede9fe;
+        }
+
+        /* ====== KARTU KONTEN ====== */
+        .content-card {
+            background-color: #191332;
+            border-radius: 20px;
+            padding: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .section-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "";
+            width: 5px;
+            height: 22px;
+            background: linear-gradient(to bottom, #a78bfa, #6d4aff);
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .stack-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .glass-box {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 12px;
+            padding: 22px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .glass-box:hover {
+            transform: translateY(-3px);
+            border-color: rgba(167, 139, 250, 0.5);
+        }
+
+        .glass-box h3,
+        .glass-box h4 {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .glass-box p {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            color: #cbd5e1;
+            font-size: 0.92rem;
+        }
+
+        .info-list strong {
+            color: #ffffff;
+        }
+
+        .meta {
+            display: block;
+            font-size: 0.84rem;
+            color: #a78bfa;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background-color: rgba(109, 74, 255, 0.22);
+            color: #ddd6fe;
+            border: 1px solid rgba(167, 139, 250, 0.35);
+        }
+
+        .tech {
+            color: #a78bfa !important;
+            font-size: 0.8rem !important;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .tags {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .tags li {
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f1f5f9;
+        }
+
+        .contact-section {
+            text-align: center;
+        }
+
+        .contact-section .section-title {
+            justify-content: center;
+        }
+
+        .contact-section p {
+            color: #cbd5e1;
+            max-width: 520px;
+            margin: 0 auto 22px;
+            font-size: 0.95rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 11px 22px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6d4aff, #5b3df5);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(109, 74, 255, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .site-footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            padding: 8px 0 16px;
+        }
+
+        /* Responsive HP & Tablet */
+        @media (max-width: 768px) {
+            body {
+                padding: 14px 10px;
+            }
+            .cover-banner {
+                height: 200px;
+            }
+            .avatar-wrapper {
+                width: 125px;
+                height: 125px;
+                margin-top: -63px;
+            }
+            .profile-info h1 {
+                font-size: 1.6rem;
+            }
+            .content-card {
+                padding: 22px;
+            }
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <header class="profile-card">
+            <div class="cover-banner">
+                <img src="fotosampul.jpeg" alt="Foto Sampul Pantai Ahmad Febriyani">
+            </div>
+
+            <div class="profile-info">
+                <div class="avatar-wrapper">
+                    <img src="fotoprofil.jpeg" alt="Foto Profil Ahmad Febriyani">
+                </div>
+
+                <h1>Ahmad Febriyani</h1>
+                <p class="subtitle">Mahasiswa | Universitas Yatsi Madani</p>
+
+                <div class="bio-meta">
+                    <span class="bio-pill">Tangerang, 14 Februari 2005</span>
+                    <span class="bio-pill">Usia: 21 Tahun</span>
+                    <span class="bio-pill">NIM: 25040027</span>
+                </div>
+
+                <nav class="quick-nav" aria-label="Navigasi Utama">
+                    <a href="#tentang">Tentang</a>
+                    <a href="#pengalaman">Pengalaman</a>
+                    <a href="#portofolio">Portofolio</a>
+                    <a href="#keahlian">Keahlian</a>
+                    <a href="#kontak" class="nav-cta">Kontak</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="content-card">
+            <section id="tentang" class="section">
+                <h2 class="section-title">Tentang Saya</h2>
+                <div class="grid-2">
+                    <article class="glass-box">
+                        <h3>Data Diri & Profil</h3>
+                        <ul class="info-list">
+                            <li><strong>Nama:</strong> Ahmad Febriyani</li>
+                            <li><strong>Tempat, Tanggal Lahir:</strong> Tangerang, 14 Februari 2005</li>
+                            <li><strong>Usia:</strong> 21 Tahun</li>
+                            <li><strong>Organisasi:</strong> HIMABISDIG (Anggota PSDM)</li>
+                        </ul>
+                        <p style="margin-top: 10px;">
+                            Mahasiswa aktif <strong>S1 Bisnis Digital</strong> di <strong>Universitas Yatsi Madani</strong> dengan minat pada pengembangan web, operasional digital, dan e-commerce.
+                        </p>
+                    </article>
+                    <article class="glass-box">
+                        <h3>Pendidikan</h3>
+                        <h4>Universitas Yatsi Madani</h4>
+                        <span class="meta">S1 Bisnis Digital • 2025 – Sekarang</span>
+                        <p>Anggota aktif Himpunan Mahasiswa Bisnis Digital (HIMABISDIG) sebagai <strong>Anggota PSDM</strong>, dan pernah bertugas sebagai MC pada kegiatan pembekalan akademik prodi.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="pengalaman" class="section">
+                <h2 class="section-title">Pengalaman</h2>
+                <div class="stack-list">
+                    <article class="glass-box">
+                        <div class="exp-header">
+                            <h3>Admin & Customer Service</h3>
+                            <span class="badge">Profesional</span>
+                        </div>
+                        <p>Mengelola administrasi operasional harian, komunikasi pelanggan, serta memastikan alur layanan dan pesanan berjalan lancar.</p>
+                    </article>
+
+                    <article class="glass-box">
+                        <div class="exp-header">
+                            <h3>Game Live Streamer, Booster & Turnamen</h3>
+                            <span class="badge">Digital & Gaming</span>
+                        </div>
+                        <p>Membangun interaksi audiens lewat siaran langsung game mobile, pernah menjadi Penjoki di game <strong>MOBILE LEGENDS</strong> dan <strong>PUBG Mobile</strong>, serta aktif mengikuti turnamen.</p>
+                    </article>
+
+                    <article class="glass-box">
+                        <div class="exp-header">
+                            <h3>HIMABISDIG — Anggota PSDM & Master of Ceremonies (MC)</h3>
+                            <span class="badge">Organisasi</span>
+                        </div>
+                        <p>Berperan sebagai <strong>Anggota PSDM</strong> di HIMABISDIG serta memandu acara pembekalan akademik S1 Bisnis Digital Semester Ganjil 2026/2027 di Universitas Yatsi Madani.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="portofolio" class="section">
+                <h2 class="section-title">Portofolio Proyek</h2>
+                <div class="grid-3">
+                    <article class="glass-box">
+                        <h3>Sistem Informasi Konter Hybrid</h3>
+                        <p class="tech">ERD • Flowchart • DFD • Draw.io</p>
+                        <p>Perancangan basis data dan antarmuka untuk usaha konter HP hybrid (PPOB/BRILink, grosir voucher data, dan servis HP).</p>
+                    </article>
+
+                    <article class="glass-box">
+                        <h3>Interactive Web & GitHub Pages</h3>
+                        <p class="tech">HTML5 • CSS3 • JavaScript</p>
+                        <p>Membuat berbagai halaman web interaktif berbasis slide, animasi partikel, dan pemutar lirik musik tersinkronisasi.</p>
+                    </article>
+
+                    <article class="glass-box">
+                        <h3>Website Profil Statis</h3>
+                        <p class="tech">HTML5 • CSS3 • Responsive</p>
+                        <p>Halaman profil pribadi responsif yang di-deploy langsung menggunakan GitHub Pages.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="keahlian" class="section">
+                <h2 class="section-title">Keahlian</h2>
+                <div class="grid-2">
+                    <div class="glass-box">
+                        <h3>Teknis & Web</h3>
+                        <ul class="tags">
+                            <li>HTML5 Semantik</li>
+                            <li>CSS3 & Flexbox/Grid</li>
+                            <li>JavaScript Dasar</li>
+                            <li>VS Code & XAMPP</li>
+                            <li>GitHub Pages</li>
+                        </ul>
+                    </div>
+                    <div class="glass-box">
+                        <h3>Bisnis & Desain</h3>
+                        <ul class="tags">
+                            <li>Canva</li>
+                            <li>Draw.io (ERD/DFD)</li>
+                            <li>Admin & Customer Service</li>
+                            <li>Digital Marketing Dasar</li>
+                            <li>Live Streaming & Turnamen</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="kontak" class="section contact-section">
+                <h2 class="section-title">Mari Terhubung</h2>
+                <p>Terbuka untuk kolaborasi proyek kampus, freelance, maupun peluang di bidang digital & e-commerce.</p>
+                <div class="contact-buttons">
+                    <a href="mailto:ahmadfebriyani@email.com" class="btn btn-primary">Email Saya</a>
+                    <a href="https://github.com/siduf22" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub (siduf22)</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Ahmad Febriyani (25040027) — S1 Bisnis Digital, Universitas Yatsi Madani.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
